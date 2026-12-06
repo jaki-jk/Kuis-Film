@@ -18,13 +18,13 @@
       </ul></nav>
     </header>
     <main id="main-content">
-      <section class="game-panel" aria-labelledby="game-title">
+      <section class="game-panel" data-selected-genre="all" aria-labelledby="game-title">
         <h1 id="game-title">Tebak Film</h1>
-        <p>Genre: <span id="selected-genre">Belum dipilih</span> | <a href="genre.html">Ganti genre</a></p>
+        <p>Genre: <span id="selected-genre">Semua Genre</span> | <a href="genre.html">Ganti genre</a></p>
         <p id="attempt-counter">Kesempatan: 1 / 3</p>
         <figure class="frame-viewer">
-          <!-- JS mengisi src gambar dari template film-data dan menghapus hidden. -->
-          <img id="film-frame" alt="Potongan adegan film yang harus ditebak" hidden>
+          <!-- Gambar contoh langsung tampil; JS dapat mengganti src saat permainan aktif. -->
+          <img id="film-frame" src="FOTO%20FILM/Comedy/21%20%20Jump%20Street/IMG_3913.JPG" alt="Potongan adegan film yang harus ditebak" width="640">
           <figcaption id="frame-caption">Gambar petunjuk 1 dari 3</figcaption>
         </figure>
         <nav aria-label="Petunjuk gambar"><ol id="frame-list">
@@ -39,7 +39,7 @@
           <button type="submit" id="submit-guess" disabled>Tebak</button>
           <button type="button" id="skip-guess" disabled>Lewati</button>
         </form>
-        <p id="feedback" role="status">Permainan belum aktif. JavaScript akan ditambahkan pada tahap berikutnya.</p>
+        <p id="feedback" role="status">Pilih petunjuk 1–3 atau masukkan judul film.</p>
         <h2>Riwayat tebakan</h2><ol id="guess-history"></ol>
         <section id="game-result" hidden aria-labelledby="result-title">
           <h2 id="result-title">Hasil permainan</h2>
@@ -74,7 +74,7 @@
         <article data-film-id="5" data-genre="comedy" data-title="Modal Nekat">
           <img src="FOTO%20FILM/Comedy/Modal%20Nekat/IMG_3932.WEBP" alt="Petunjuk adegan 1" data-frame="1">
           <img src="FOTO%20FILM/Comedy/Modal%20Nekat/IMG_3933.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Comedy/Modal%20Nekat/IMG_3934.AVIF" alt="Petunjuk adegan 3" data-frame="3">
+          <img src="FOTO%20FILM/Comedy/Modal%20Nekat/IMG_3934.png" alt="Petunjuk adegan 3" data-frame="3">
         </article>
         <article data-film-id="6" data-genre="comedy" data-title="Mr.Bean">
           <img src="FOTO%20FILM/Comedy/Mr.Bean/IMG_3903.JPG" alt="Petunjuk adegan 1" data-frame="1">
@@ -153,7 +153,7 @@
         </article>
         <article data-film-id="21" data-genre="horror-thriller" data-title="Danur The last Chapter">
           <img src="FOTO%20FILM/Horror%20-%20thriller/Danur%20The%20last%20Chapter/IMG_3889.WEBP" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Danur%20The%20last%20Chapter/IMG_3890.AVIF" alt="Petunjuk adegan 2" data-frame="2">
+          <img src="FOTO%20FILM/Horror%20-%20thriller/Danur%20The%20last%20Chapter/IMG_3890.png" alt="Petunjuk adegan 2" data-frame="2">
           <img src="FOTO%20FILM/Horror%20-%20thriller/Danur%20The%20last%20Chapter/IMG_3891.WEBP" alt="Petunjuk adegan 3" data-frame="3">
         </article>
         <article data-film-id="22" data-genre="horror-thriller" data-title="Pengabdi Setan (2)">
@@ -169,7 +169,7 @@
         <article data-film-id="24" data-genre="horror-thriller" data-title="Siksa Kubur">
           <img src="FOTO%20FILM/Horror%20-%20thriller/Siksa%20Kubur/IMG_3859.JPG" alt="Petunjuk adegan 1" data-frame="1">
           <img src="FOTO%20FILM/Horror%20-%20thriller/Siksa%20Kubur/IMG_3860.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Siksa%20Kubur/IMG_3862.AVIF" alt="Petunjuk adegan 3" data-frame="3">
+          <img src="FOTO%20FILM/Horror%20-%20thriller/Siksa%20Kubur/IMG_3862.png" alt="Petunjuk adegan 3" data-frame="3">
         </article>
         <article data-film-id="25" data-genre="horror-thriller" data-title="The nun">
           <img src="FOTO%20FILM/Horror%20-%20thriller/The%20nun/IMG_3863.png" alt="Petunjuk adegan 1" data-frame="1">
@@ -274,6 +274,6 @@
       </template>
     </main>
     <footer class="site-footer"><p>CineGuess — Proyek UAS Teknologi Informasi dan Dasar-dasar Pemrograman</p></footer>
-    <!-- Hubungkan JavaScript di sini nanti. -->
+    <script src="game.js" defer></script>
 </body>
 </html>
