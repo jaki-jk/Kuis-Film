@@ -1,30 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tentang | CineGuess</title>
-    <!-- Hubungkan CSS di sini nanti. -->
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <header class="site-header">
       <a class="brand" href="index.html">CineGuess</a>
-      <nav aria-label="Navigasi utama"><ul>
-        <li><a href="index.html">Beranda</a></li>
-        <li><a href="genre.html">Pilih Genre</a></li>
-        <li><a href="game.html">Permainan</a></li>
-        <li><a href="statistics.html">Statistik</a></li>
-        <li><a href="about.html" aria-current="page">Tentang</a></li>
-      </ul></nav>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="genre.html">Pilih Genre</a></li>
+          <li><a href="game.html">Permainan</a></li>
+          <li><a href="statistics.html">Statistik</a></li>
+          <li><a href="about.html" aria-current="page">Tentang</a></li>
+        </ul>
+      </nav>
     </header>
     <main id="main-content">
       <h1>Tentang CineGuess</h1>
-      <section><h2>Tentang permainan</h2><p>CineGuess adalah kuis tebak film berdasarkan gambar adegan yang dibuat sebagai proyek UAS. Permainan terinspirasi dari <a href="https://framed.wtf/">Framed</a> dengan pilihan genre.</p></section>
-      <section id="cara-bermain"><h2>Cara bermain</h2><ol><li>Pilih genre atau Semua Genre.</li><li>Amati gambar adegan pertama.</li><li>Masukkan judul film dan tekan Tebak.</li><li>Klik petunjuk 1–3 untuk melihat gambar dari film yang sama. Jawaban salah atau tombol Lewati menggunakan satu kesempatan dan menampilkan petunjuk berikutnya.</li><li>Tebak dengan benar dalam maksimal tiga kesempatan untuk menang.</li><li>Lihat hasil permainan. Statistik masih dalam pengembangan.</li></ol><a href="genre.html">Mulai bermain</a></section>
-      <section><h2>Pertanyaan umum</h2><details><summary>Berapa kesempatan yang tersedia?</summary><p>Tiga kesempatan per film.</p></details><details><summary>Apa itu Semua Genre?</summary><p>Film dipilih dari seluruh kategori yang tersedia.</p></details><details><summary>Bagaimana statistik disimpan?</summary><p>Statistik direncanakan tersimpan di browser setelah JavaScript ditambahkan.</p></details></section>
-      <section><h2>Kredit</h2><p>Konsep permainan terinspirasi dari Framed. Gambar adegan berasal dari koleksi aset kelompok. Kredit dan izin penggunaan masing-masing gambar perlu dilengkapi sebelum publikasi.</p></section>
+      <section>
+        <h2>Tentang permainan</h2>
+        <p>
+          CineGuess adalah kuis tebak film berdasarkan gambar adegan yang dibuat
+          sebagai proyek UAS. Permainan terinspirasi dari
+          <a href="https://framed.wtf/">Framed</a> dengan pilihan genre.
+        </p>
+      </section>
+      <section id="tim-kami" aria-labelledby="tim-title">
+        <h2 id="tim-title">Tim Pengembang</h2>
+        <div class="team-grid">
+          <article class="member-card">
+            <img
+              src="FOTO TIM/NOPROFIL.jpeg"
+              alt="Foto profil Muhammad Jaki"
+              class="member-photo"
+            />
+            <h3>Muhammad Jaki</h3>
+            <p class="member-role">Developed by: HTML</p>
+            <p class="member-social">
+              <a
+                href="https://www.instagram.com/jakibukansih?dmpr=eWg5ZGtsYWw1OHBn"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Instagram (@jakibukansih)</a
+              >
+            </p>
+          </article>
+
+          <article class="member-card">
+            <img
+              src="FOTO TIM/NOPROFIL.jpeg"
+              alt="Foto profil Nopal (Rafif Naufal)"
+              class="member-photo"
+            />
+            <h3>Nopal</h3>
+            <p class="member-role">Developed by: HTML</p>
+            <p class="member-social">
+              <a
+                href="https://www.instagram.com/not.nopal?gwpx=MW56OHFxanFjdjVnbA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                >Instagram (@not.nopal)</a
+              >
+            </p>
+          </article>
+
+          <article class="member-card">
+            <img
+              src="FOTO TIM/Natia.jpeg"
+              alt="Foto profil Natia Zulfa"
+              class="member-photo"
+            />
+            <h3>Natia Zulfa</h3>
+            <p class="member-role">Developed by: CSS</p>
+            <p class="member-social">
+              <a
+                href="https://www.instagram.com/natiaaa_0911?hvrq=aWNma2d0YXk4anF3"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Instagram (@natiaaa_0911)</a
+              >
+            </p>
+          </article>
+
+          <article class="member-card">
+            <img
+              src="FOTO TIM/Viana.jpeg"
+              alt="Foto profil Viana Cantika"
+              class="member-photo"
+            />
+            <h3>Viana Cantika</h3>
+            <p class="member-role">Developed by: CSS</p>
+            <p class="member-social">
+              <a
+                href="https://www.instagram.com/vianacantiikas?dmpr=MTJ0ZGFyOTFpcGlyMQ=="
+                target="_blank"
+                rel="noopener noreferrer"
+                >Instagram (@vianacantiikas)</a
+              >
+            </p>
+          </article>
+
+          <article class="member-card">
+            <img
+              src="FOTO TIM/Ninuk.jpeg"
+              alt="Foto profil Ninuk Hardianti"
+              class="member-photo"
+            />
+            <h3>Ninuk Hardianti</h3>
+            <p class="member-role">Developed by: JavaScript</p>
+            <p class="member-social">
+              <a
+                href="https://www.instagram.com/ninuk.hardianti?lqvp=aHlobDQ3b3BoemE4"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Instagram (@ninuk.hardianti)</a
+              >
+            </p>
+          </article>
+
+          <article class="member-card">
+            <img
+              src="FOTO TIM/Checi.jpeg"
+              alt="Foto profil Yokhebe Chelsee"
+              class="member-photo"
+            />
+            <h3>Yokhebe Chelsee</h3>
+            <p class="member-role">Developed by: JavaScript</p>
+            <p class="member-social">
+              <a
+                href="https://www.instagram.com/checi_wafer?fqnt=MWJrdmowbWg2bDI1NQ%3D%3D&utm_source=qr"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Instagram (@checi_wafer)</a
+              >
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="cara-bermain">
+        <h2>Cara bermain</h2>
+        <ol>
+          <li>Pilih genre atau Semua Genre.</li>
+          <li>Amati gambar adegan pertama.</li>
+          <li>Masukkan judul film dan tekan Tebak.</li>
+          <li>
+            Klik petunjuk 1–3 untuk melihat gambar dari film yang sama. Jawaban
+            salah atau tombol Lewati menggunakan satu kesempatan dan menampilkan
+            petunjuk berikutnya.
+          </li>
+          <li>
+            Tebak dengan benar dalam maksimal tiga kesempatan untuk menang.
+          </li>
+          <li>Lihat hasil permainan. Statistik masih dalam pengembangan.</li>
+        </ol>
+        <a href="genre.html">Mulai bermain</a>
+      </section>
+      <section>
+        <h2>Pertanyaan umum</h2>
+        <details>
+          <summary>Berapa kesempatan yang tersedia?</summary>
+          <p>Tiga kesempatan per film.</p>
+        </details>
+        <details>
+          <summary>Apa itu Semua Genre?</summary>
+          <p>Film dipilih dari seluruh kategori yang tersedia.</p>
+        </details>
+        <details>
+          <summary>Bagaimana statistik disimpan?</summary>
+          <p>
+            Statistik direncanakan tersimpan di browser setelah JavaScript
+            ditambahkan.
+          </p>
+        </details>
+      </section>
+      <section>
+        <h2>Kredit</h2>
+        <p>
+          Konsep permainan terinspirasi dari Framed. Gambar adegan berasal dari
+          koleksi aset kelompok. Kredit dan izin penggunaan masing-masing gambar
+          perlu dilengkapi sebelum publikasi.
+        </p>
+      </section>
     </main>
-    <footer class="site-footer"><p>CineGuess — Proyek UAS Teknologi Informasi dan Dasar-dasar Pemrograman</p></footer>
-    <!-- Hubungkan JavaScript di sini nanti. -->
-</body>
+    <footer class="site-footer">
+      <p>
+        CineGuess — Proyek UAS Teknologi Informasi dan Dasar-dasar Pemrograman
+      </p>
+    </footer>
+  </body>
 </html>

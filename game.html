@@ -1,279 +1,965 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Permainan | CineGuess</title>
-    <!-- Hubungkan CSS di sini nanti. -->
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <header class="site-header">
       <a class="brand" href="index.html">CineGuess</a>
-      <nav aria-label="Navigasi utama"><ul>
-        <li><a href="index.html">Beranda</a></li>
-        <li><a href="genre.html">Pilih Genre</a></li>
-        <li><a href="game.html" aria-current="page">Permainan</a></li>
-        <li><a href="statistics.html">Statistik</a></li>
-        <li><a href="about.html">Tentang</a></li>
-      </ul></nav>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="genre.html">Pilih Genre</a></li>
+          <li><a href="game.html" aria-current="page">Permainan</a></li>
+          <li><a href="statistics.html">Statistik</a></li>
+          <li><a href="about.html">Tentang</a></li>
+        </ul>
+      </nav>
     </header>
     <main id="main-content">
-      <section class="game-panel" data-selected-genre="all" aria-labelledby="game-title">
+      <section
+        class="game-panel"
+        data-selected-genre="all"
+        aria-labelledby="game-title"
+      >
         <h1 id="game-title">Tebak Film</h1>
-        <p>Genre: <span id="selected-genre">Semua Genre</span> | <a href="genre.html">Ganti genre</a></p>
+        <p>
+          Genre: <span id="selected-genre">Semua Genre</span> |
+          <a href="genre.html">Ganti genre</a>
+        </p>
         <p id="attempt-counter">Kesempatan: 1 / 3</p>
         <figure class="frame-viewer">
           <!-- Gambar contoh langsung tampil; JS dapat mengganti src saat permainan aktif. -->
-          <img id="film-frame" src="FOTO%20FILM/Comedy/21%20%20Jump%20Street/IMG_3913.JPG" alt="Potongan adegan film yang harus ditebak" width="640">
+          <img
+            id="film-frame"
+            src="FOTO%20FILM/Comedy/21%20%20Jump%20Street/IMG_3913.JPG"
+            alt="Potongan adegan film yang harus ditebak"
+            width="640"
+          />
           <figcaption id="frame-caption">Gambar petunjuk 1 dari 3</figcaption>
         </figure>
-        <nav aria-label="Petunjuk gambar"><ol id="frame-list">
-          <li><button type="button" data-frame="1" aria-current="step" disabled>1</button></li>
-          <li><button type="button" data-frame="2" disabled>2</button></li>
-          <li><button type="button" data-frame="3" disabled>3</button></li>
-        </ol></nav>
+        <nav aria-label="Petunjuk gambar">
+          <ol id="frame-list">
+            <li>
+              <button type="button" data-frame="1" aria-current="step" disabled>
+                1
+              </button>
+            </li>
+            <li><button type="button" data-frame="2" disabled>2</button></li>
+            <li><button type="button" data-frame="3" disabled>3</button></li>
+          </ol>
+        </nav>
         <form id="guess-form">
           <label for="guess-input">Judul film</label>
-          <input type="text" id="guess-input" name="guess" placeholder="Masukkan judul film" list="film-suggestions" autocomplete="off" required disabled>
+          <input
+            type="text"
+            id="guess-input"
+            name="guess"
+            placeholder="Masukkan judul film"
+            list="film-suggestions"
+            autocomplete="off"
+            required
+            disabled
+          />
           <datalist id="film-suggestions"></datalist>
           <button type="submit" id="submit-guess" disabled>Tebak</button>
           <button type="button" id="skip-guess" disabled>Lewati</button>
         </form>
-        <p id="feedback" role="status">Pilih petunjuk 1–3 atau masukkan judul film.</p>
-        <h2>Riwayat tebakan</h2><ol id="guess-history"></ol>
+        <p id="feedback" role="status">
+          Pilih petunjuk 1–3 atau masukkan judul film.
+        </p>
+        <h2>Riwayat tebakan</h2>
+        <ol id="guess-history"></ol>
         <section id="game-result" hidden aria-labelledby="result-title">
           <h2 id="result-title">Hasil permainan</h2>
-          <p id="result-message"></p><p>Judul film: <span id="correct-answer"></span></p>
+          <p id="result-message"></p>
+          <p>Judul film: <span id="correct-answer"></span></p>
           <button type="button" id="play-again">Main lagi</button>
-          <a href="genre.html">Pilih genre lain</a> <a href="statistics.html">Lihat statistik</a>
+          <a href="genre.html">Pilih genre lain</a>
+          <a href="statistics.html">Lihat statistik</a>
         </section>
       </section>
       <!-- Data film tidak ditampilkan. JS membaca template.content, lalu memilih film sesuai query genre.
-           Nama judul mengikuti nama folder asli; periksa judul resmi dan alias sebelum implementasi. -->
+           Nama judul mengikuti nama folder asli  -->
       <template id="film-data">
-        <article data-film-id="1" data-genre="comedy" data-title="21  Jump Street">
-          <img src="FOTO%20FILM/Comedy/21%20%20Jump%20Street/IMG_3913.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Comedy/21%20%20Jump%20Street/IMG_3914.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Comedy/21%20%20Jump%20Street/IMG_3915.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="1"
+          data-genre="comedy"
+          data-title="21  Jump Street"
+        >
+          <img
+            src="FOTO%20FILM/Comedy/21%20%20Jump%20Street/IMG_3913.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/21%20%20Jump%20Street/IMG_3914.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/21%20%20Jump%20Street/IMG_3915.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="2" data-genre="comedy" data-title="Agak laen(1)">
-          <img src="FOTO%20FILM/Comedy/Agak%20laen%281%29/IMG_3892.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Comedy/Agak%20laen%281%29/IMG_3893.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Comedy/Agak%20laen%281%29/IMG_3895.JPG" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Comedy/Agak%20laen%281%29/IMG_3892.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Agak%20laen%281%29/IMG_3893.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Agak%20laen%281%29/IMG_3895.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="3" data-genre="comedy" data-title="Cek toko sebelah">
-          <img src="FOTO%20FILM/Comedy/Cek%20toko%20sebelah/IMG_3899.WEBP" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Comedy/Cek%20toko%20sebelah/IMG_3900.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Comedy/Cek%20toko%20sebelah/IMG_3901.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="3"
+          data-genre="comedy"
+          data-title="Cek toko sebelah"
+        >
+          <img
+            src="FOTO%20FILM/Comedy/Cek%20toko%20sebelah/IMG_3899.WEBP"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Cek%20toko%20sebelah/IMG_3900.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Cek%20toko%20sebelah/IMG_3901.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="4" data-genre="comedy" data-title="Legally Blonde">
-          <img src="FOTO%20FILM/Comedy/Legally%20Blonde/IMG_3918.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Comedy/Legally%20Blonde/IMG_3919.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Comedy/Legally%20Blonde/IMG_3920.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="4"
+          data-genre="comedy"
+          data-title="Legally Blonde"
+        >
+          <img
+            src="FOTO%20FILM/Comedy/Legally%20Blonde/IMG_3918.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Legally%20Blonde/IMG_3919.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Legally%20Blonde/IMG_3920.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="5" data-genre="comedy" data-title="Modal Nekat">
-          <img src="FOTO%20FILM/Comedy/Modal%20Nekat/IMG_3932.WEBP" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Comedy/Modal%20Nekat/IMG_3933.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Comedy/Modal%20Nekat/IMG_3934.png" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Comedy/Modal%20Nekat/IMG_3932.WEBP"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Modal%20Nekat/IMG_3933.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Modal%20Nekat/IMG_3934.png"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="6" data-genre="comedy" data-title="Mr.Bean">
-          <img src="FOTO%20FILM/Comedy/Mr.Bean/IMG_3903.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Comedy/Mr.Bean/IMG_3904.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Comedy/Mr.Bean/IMG_3905.JPG" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Comedy/Mr.Bean/IMG_3903.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Mr.Bean/IMG_3904.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Mr.Bean/IMG_3905.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="7" data-genre="comedy" data-title="Night At Museum">
-          <img src="FOTO%20FILM/Comedy/Night%20At%20Museum/IMG_3908.PNG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Comedy/Night%20At%20Museum/IMG_3909.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Comedy/Night%20At%20Museum/IMG_3912.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="7"
+          data-genre="comedy"
+          data-title="Night At Museum"
+        >
+          <img
+            src="FOTO%20FILM/Comedy/Night%20At%20Museum/IMG_3908.PNG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Night%20At%20Museum/IMG_3909.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Night%20At%20Museum/IMG_3912.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="8" data-genre="comedy" data-title="Sekawan limo">
-          <img src="FOTO%20FILM/Comedy/Sekawan%20limo/IMG_3896.WEBP" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Comedy/Sekawan%20limo/IMG_3897.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Comedy/Sekawan%20limo/IMG_3898.JPG" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Comedy/Sekawan%20limo/IMG_3896.WEBP"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Sekawan%20limo/IMG_3897.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Sekawan%20limo/IMG_3898.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="9" data-genre="comedy" data-title="Shrek">
-          <img src="FOTO%20FILM/Comedy/Shrek/IMG_3921.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Comedy/Shrek/IMG_3922.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Comedy/Shrek/IMG_3923.JPG" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Comedy/Shrek/IMG_3921.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Shrek/IMG_3922.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Shrek/IMG_3923.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="10" data-genre="comedy" data-title="Warkop DKI">
-          <img src="FOTO%20FILM/Comedy/Warkop%20DKI/IMG_3925.WEBP" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Comedy/Warkop%20DKI/IMG_3926.WEBP" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Comedy/Warkop%20DKI/IMG_3927.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Comedy/Warkop%20DKI/IMG_3925.WEBP"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Warkop%20DKI/IMG_3926.WEBP"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Comedy/Warkop%20DKI/IMG_3927.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="11" data-genre="fantasi" data-title="alice and the wonderland">
-          <img src="FOTO%20FILM/Fantasi/alice%20and%20the%20wonderland/IMG_7898.png" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Fantasi/alice%20and%20the%20wonderland/IMG_7899.PNG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Fantasi/alice%20and%20the%20wonderland/IMG_7900.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="11"
+          data-genre="fantasi"
+          data-title="alice and the wonderland"
+        >
+          <img
+            src="FOTO%20FILM/Fantasi/alice%20and%20the%20wonderland/IMG_7898.png"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/alice%20and%20the%20wonderland/IMG_7899.PNG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/alice%20and%20the%20wonderland/IMG_7900.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="12" data-genre="fantasi" data-title="avatar 2 (the way of water)">
-          <img src="FOTO%20FILM/Fantasi/avatar%202%20%28the%20way%20of%20water%29/IMG_7916.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Fantasi/avatar%202%20%28the%20way%20of%20water%29/IMG_7917.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Fantasi/avatar%202%20%28the%20way%20of%20water%29/IMG_7918.AVIF" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="12"
+          data-genre="fantasi"
+          data-title="avatar 2 (the way of water)"
+        >
+          <img
+            src="FOTO%20FILM/Fantasi/avatar%202%20%28the%20way%20of%20water%29/IMG_7916.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/avatar%202%20%28the%20way%20of%20water%29/IMG_7917.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/avatar%202%20%28the%20way%20of%20water%29/IMG_7918.AVIF"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="13" data-genre="fantasi" data-title="dune 1">
-          <img src="FOTO%20FILM/Fantasi/dune%201/IMG_7913.AVIF" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Fantasi/dune%201/IMG_7914.WEBP" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Fantasi/dune%201/IMG_7915.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Fantasi/dune%201/IMG_7913.AVIF"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/dune%201/IMG_7914.WEBP"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/dune%201/IMG_7915.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="14" data-genre="fantasi" data-title="fantastic beast 1">
-          <img src="FOTO%20FILM/Fantasi/fantastic%20beast%201/IMG_7907.WEBP" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Fantasi/fantastic%20beast%201/IMG_7908.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Fantasi/fantastic%20beast%201/IMG_7909.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="14"
+          data-genre="fantasi"
+          data-title="fantastic beast 1"
+        >
+          <img
+            src="FOTO%20FILM/Fantasi/fantastic%20beast%201/IMG_7907.WEBP"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/fantastic%20beast%201/IMG_7908.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/fantastic%20beast%201/IMG_7909.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="15" data-genre="fantasi" data-title="harry potter 1">
-          <img src="FOTO%20FILM/Fantasi/harry%20potter%201/IMG_7892.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Fantasi/harry%20potter%201/IMG_7893.WEBP" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Fantasi/harry%20potter%201/IMG_7894.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="15"
+          data-genre="fantasi"
+          data-title="harry potter 1"
+        >
+          <img
+            src="FOTO%20FILM/Fantasi/harry%20potter%201/IMG_7892.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/harry%20potter%201/IMG_7893.WEBP"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/harry%20potter%201/IMG_7894.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="16" data-genre="fantasi" data-title="maze runner">
-          <img src="FOTO%20FILM/Fantasi/maze%20runner/IMG_7904.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Fantasi/maze%20runner/IMG_7905.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Fantasi/maze%20runner/IMG_7906.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="16"
+          data-genre="fantasi"
+          data-title="maze runner"
+        >
+          <img
+            src="FOTO%20FILM/Fantasi/maze%20runner/IMG_7904.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/maze%20runner/IMG_7905.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/maze%20runner/IMG_7906.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="17" data-genre="fantasi" data-title="narnia 1">
-          <img src="FOTO%20FILM/Fantasi/narnia%201/IMG_7910.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Fantasi/narnia%201/IMG_7911.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Fantasi/narnia%201/IMG_7912.JPG" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Fantasi/narnia%201/IMG_7910.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/narnia%201/IMG_7911.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/narnia%201/IMG_7912.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="18" data-genre="fantasi" data-title="percy jackson">
-          <img src="FOTO%20FILM/Fantasi/percy%20jackson/IMG_7901.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Fantasi/percy%20jackson/IMG_7902.AVIF" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Fantasi/percy%20jackson/IMG_7903.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="18"
+          data-genre="fantasi"
+          data-title="percy jackson"
+        >
+          <img
+            src="FOTO%20FILM/Fantasi/percy%20jackson/IMG_7901.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/percy%20jackson/IMG_7902.AVIF"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/percy%20jackson/IMG_7903.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="19" data-genre="fantasi" data-title="wicked 1">
-          <img src="FOTO%20FILM/Fantasi/wicked%201/IMG_7895.PNG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Fantasi/wicked%201/IMG_7896.AVIF" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Fantasi/wicked%201/IMG_7897.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Fantasi/wicked%201/IMG_7895.PNG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/wicked%201/IMG_7896.AVIF"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/wicked%201/IMG_7897.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="20" data-genre="fantasi" data-title="willy wonka">
-          <img src="FOTO%20FILM/Fantasi/willy%20wonka/IMG_7919.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Fantasi/willy%20wonka/IMG_7920.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Fantasi/willy%20wonka/IMG_7921.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="20"
+          data-genre="fantasi"
+          data-title="willy wonka"
+        >
+          <img
+            src="FOTO%20FILM/Fantasi/willy%20wonka/IMG_7919.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/willy%20wonka/IMG_7920.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Fantasi/willy%20wonka/IMG_7921.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="21" data-genre="horror-thriller" data-title="Danur The last Chapter">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Danur%20The%20last%20Chapter/IMG_3889.WEBP" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Danur%20The%20last%20Chapter/IMG_3890.png" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Danur%20The%20last%20Chapter/IMG_3891.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="21"
+          data-genre="horror-thriller"
+          data-title="Danur The last Chapter"
+        >
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Danur%20The%20last%20Chapter/IMG_3889.WEBP"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Danur%20The%20last%20Chapter/IMG_3890.png"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Danur%20The%20last%20Chapter/IMG_3891.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="22" data-genre="horror-thriller" data-title="Pengabdi Setan (2)">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Pengabdi%20Setan%20%282%29/IMG_3838.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Pengabdi%20Setan%20%282%29/IMG_3840.WEBP" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Pengabdi%20Setan%20%282%29/IMG_3841.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="22"
+          data-genre="horror-thriller"
+          data-title="Pengabdi Setan (2)"
+        >
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Pengabdi%20Setan%20%282%29/IMG_3838.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Pengabdi%20Setan%20%282%29/IMG_3840.WEBP"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Pengabdi%20Setan%20%282%29/IMG_3841.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="23" data-genre="horror-thriller" data-title="Perempuan tanah Jahanam">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Perempuan%20tanah%20Jahanam/IMG_3835.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Perempuan%20tanah%20Jahanam/IMG_3836.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Perempuan%20tanah%20Jahanam/IMG_3837.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="23"
+          data-genre="horror-thriller"
+          data-title="Perempuan tanah Jahanam"
+        >
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Perempuan%20tanah%20Jahanam/IMG_3835.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Perempuan%20tanah%20Jahanam/IMG_3836.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Perempuan%20tanah%20Jahanam/IMG_3837.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="24" data-genre="horror-thriller" data-title="Siksa Kubur">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Siksa%20Kubur/IMG_3859.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Siksa%20Kubur/IMG_3860.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Siksa%20Kubur/IMG_3862.png" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="24"
+          data-genre="horror-thriller"
+          data-title="Siksa Kubur"
+        >
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Siksa%20Kubur/IMG_3859.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Siksa%20Kubur/IMG_3860.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Siksa%20Kubur/IMG_3862.png"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="25" data-genre="horror-thriller" data-title="The nun">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/The%20nun/IMG_3863.png" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/The%20nun/IMG_3864.WEBP" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/The%20nun/IMG_3865.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="25"
+          data-genre="horror-thriller"
+          data-title="The nun"
+        >
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/The%20nun/IMG_3863.png"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/The%20nun/IMG_3864.WEBP"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/The%20nun/IMG_3865.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="26" data-genre="horror-thriller" data-title="Train To busan">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Train%20To%20busan/IMG_3842.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Train%20To%20busan/IMG_3844.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/Train%20To%20busan/IMG_3850.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="26"
+          data-genre="horror-thriller"
+          data-title="Train To busan"
+        >
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Train%20To%20busan/IMG_3842.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Train%20To%20busan/IMG_3844.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/Train%20To%20busan/IMG_3850.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="27" data-genre="horror-thriller" data-title="final destination">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/final%20destination/IMG_3886.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/final%20destination/IMG_3887.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/final%20destination/IMG_3888.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="27"
+          data-genre="horror-thriller"
+          data-title="final destination"
+        >
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/final%20destination/IMG_3886.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/final%20destination/IMG_3887.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/final%20destination/IMG_3888.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="28" data-genre="horror-thriller" data-title="obsession">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/obsession/IMG_3853.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/obsession/IMG_3855.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/obsession/IMG_3857.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="28"
+          data-genre="horror-thriller"
+          data-title="obsession"
+        >
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/obsession/IMG_3853.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/obsession/IMG_3855.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/obsession/IMG_3857.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="29" data-genre="horror-thriller" data-title="ruma dara">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/ruma%20dara/IMG_3866.WEBP" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/ruma%20dara/IMG_3867.WEBP" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/ruma%20dara/IMG_3868.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="29"
+          data-genre="horror-thriller"
+          data-title="ruma dara"
+        >
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/ruma%20dara/IMG_3866.WEBP"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/ruma%20dara/IMG_3867.WEBP"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/ruma%20dara/IMG_3868.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="30" data-genre="horror-thriller" data-title="weapons">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/weapons/IMG_3871.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/weapons/IMG_3872.WEBP" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Horror%20-%20thriller/weapons/IMG_3876.PNG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="30"
+          data-genre="horror-thriller"
+          data-title="weapons"
+        >
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/weapons/IMG_3871.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/weapons/IMG_3872.WEBP"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Horror%20-%20thriller/weapons/IMG_3876.PNG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="31" data-genre="promed" data-title="aku ian">
-          <img src="FOTO%20FILM/Promed/aku%20ian/IMG_3942.PNG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Promed/aku%20ian/IMG_3943.PNG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Promed/aku%20ian/IMG_3944.PNG" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Promed/aku%20ian/IMG_3942.PNG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Promed/aku%20ian/IMG_3943.PNG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Promed/aku%20ian/IMG_3944.PNG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="32" data-genre="promed" data-title="ibot bikin repot">
-          <img src="FOTO%20FILM/Promed/ibot%20bikin%20repot/IMG_3939.PNG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Promed/ibot%20bikin%20repot/IMG_3940.PNG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Promed/ibot%20bikin%20repot/IMG_3941.PNG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="32"
+          data-genre="promed"
+          data-title="ibot bikin repot"
+        >
+          <img
+            src="FOTO%20FILM/Promed/ibot%20bikin%20repot/IMG_3939.PNG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Promed/ibot%20bikin%20repot/IMG_3940.PNG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Promed/ibot%20bikin%20repot/IMG_3941.PNG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="33" data-genre="promed" data-title="menerka asing">
-          <img src="FOTO%20FILM/Promed/menerka%20asing/IMG_3945.PNG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Promed/menerka%20asing/IMG_3946.PNG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Promed/menerka%20asing/IMG_3947.PNG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="33"
+          data-genre="promed"
+          data-title="menerka asing"
+        >
+          <img
+            src="FOTO%20FILM/Promed/menerka%20asing/IMG_3945.PNG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Promed/menerka%20asing/IMG_3946.PNG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Promed/menerka%20asing/IMG_3947.PNG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="34" data-genre="promed" data-title="pilih saya">
-          <img src="FOTO%20FILM/Promed/pilih%20saya/IMG_3948.PNG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Promed/pilih%20saya/IMG_3949.PNG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Promed/pilih%20saya/IMG_3951.PNG" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Promed/pilih%20saya/IMG_3948.PNG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Promed/pilih%20saya/IMG_3949.PNG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Promed/pilih%20saya/IMG_3951.PNG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="35" data-genre="romance" data-title="10 things i hate about you">
-          <img src="FOTO%20FILM/Romance/10%20things%20i%20hate%20about%20you/IMG_7888.WEBP" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Romance/10%20things%20i%20hate%20about%20you/IMG_7889.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Romance/10%20things%20i%20hate%20about%20you/IMG_7890.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="35"
+          data-genre="romance"
+          data-title="10 things i hate about you"
+        >
+          <img
+            src="FOTO%20FILM/Romance/10%20things%20i%20hate%20about%20you/IMG_7888.WEBP"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Romance/10%20things%20i%20hate%20about%20you/IMG_7889.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Romance/10%20things%20i%20hate%20about%20you/IMG_7890.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="36" data-genre="romance" data-title="13 going on 30">
-          <img src="FOTO%20FILM/Romance/13%20going%20on%2030/IMG_7876.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Romance/13%20going%20on%2030/IMG_7877.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Romance/13%20going%20on%2030/IMG_7878.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="36"
+          data-genre="romance"
+          data-title="13 going on 30"
+        >
+          <img
+            src="FOTO%20FILM/Romance/13%20going%20on%2030/IMG_7876.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Romance/13%20going%20on%2030/IMG_7877.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Romance/13%20going%20on%2030/IMG_7878.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="37" data-genre="romance" data-title="aadc (2002)">
-          <img src="FOTO%20FILM/Romance/aadc%20%282002%29/IMG_7873.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Romance/aadc%20%282002%29/IMG_7874.WEBP" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Romance/aadc%20%282002%29/IMG_7875.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="37"
+          data-genre="romance"
+          data-title="aadc (2002)"
+        >
+          <img
+            src="FOTO%20FILM/Romance/aadc%20%282002%29/IMG_7873.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Romance/aadc%20%282002%29/IMG_7874.WEBP"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Romance/aadc%20%282002%29/IMG_7875.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="38" data-genre="romance" data-title="anyone but you">
-          <img src="FOTO%20FILM/Romance/anyone%20but%20you/IMG_7885.WEBP" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Romance/anyone%20but%20you/IMG_7886.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Romance/anyone%20but%20you/IMG_7887.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="38"
+          data-genre="romance"
+          data-title="anyone but you"
+        >
+          <img
+            src="FOTO%20FILM/Romance/anyone%20but%20you/IMG_7885.WEBP"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Romance/anyone%20but%20you/IMG_7886.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Romance/anyone%20but%20you/IMG_7887.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="39" data-genre="romance" data-title="dear nathan">
-          <img src="FOTO%20FILM/Romance/dear%20nathan/IMG_7870.PNG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Romance/dear%20nathan/IMG_7871.WEBP" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Romance/dear%20nathan/IMG_7872.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="39"
+          data-genre="romance"
+          data-title="dear nathan"
+        >
+          <img
+            src="FOTO%20FILM/Romance/dear%20nathan/IMG_7870.PNG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Romance/dear%20nathan/IMG_7871.WEBP"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Romance/dear%20nathan/IMG_7872.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="40" data-genre="romance" data-title="dilan (1990)">
-          <img src="FOTO%20FILM/Romance/dilan%20%281990%29/IMG_7867.PNG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Romance/dilan%20%281990%29/IMG_7868.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Romance/dilan%20%281990%29/IMG_7869.JPG" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="40"
+          data-genre="romance"
+          data-title="dilan (1990)"
+        >
+          <img
+            src="FOTO%20FILM/Romance/dilan%20%281990%29/IMG_7867.PNG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Romance/dilan%20%281990%29/IMG_7868.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Romance/dilan%20%281990%29/IMG_7869.JPG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
-        <article data-film-id="41" data-genre="romance" data-title="jatuh cinta seperti di film film">
-          <img src="FOTO%20FILM/Romance/jatuh%20cinta%20seperti%20di%20film%20film/IMG_7861.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Romance/jatuh%20cinta%20seperti%20di%20film%20film/IMG_7862.WEBP" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Romance/jatuh%20cinta%20seperti%20di%20film%20film/IMG_7863.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+        <article
+          data-film-id="41"
+          data-genre="romance"
+          data-title="jatuh cinta seperti di film film"
+        >
+          <img
+            src="FOTO%20FILM/Romance/jatuh%20cinta%20seperti%20di%20film%20film/IMG_7861.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Romance/jatuh%20cinta%20seperti%20di%20film%20film/IMG_7862.WEBP"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Romance/jatuh%20cinta%20seperti%20di%20film%20film/IMG_7863.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="42" data-genre="romance" data-title="la la land">
-          <img src="FOTO%20FILM/Romance/la%20la%20land/IMG_7864.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Romance/la%20la%20land/IMG_7865.PNG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Romance/la%20la%20land/IMG_7866.WEBP" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Romance/la%20la%20land/IMG_7864.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Romance/la%20la%20land/IMG_7865.PNG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Romance/la%20la%20land/IMG_7866.WEBP"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="43" data-genre="romance" data-title="sore">
-          <img src="FOTO%20FILM/Romance/sore/IMG_7879.JPG" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Romance/sore/IMG_7880.WEBP" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Romance/sore/IMG_7881.PNG" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Romance/sore/IMG_7879.JPG"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Romance/sore/IMG_7880.WEBP"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Romance/sore/IMG_7881.PNG"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
         <article data-film-id="44" data-genre="romance" data-title="titanic">
-          <img src="FOTO%20FILM/Romance/titanic/IMG_7882.AVIF" alt="Petunjuk adegan 1" data-frame="1">
-          <img src="FOTO%20FILM/Romance/titanic/IMG_7883.JPG" alt="Petunjuk adegan 2" data-frame="2">
-          <img src="FOTO%20FILM/Romance/titanic/IMG_7884.AVIF" alt="Petunjuk adegan 3" data-frame="3">
+          <img
+            src="FOTO%20FILM/Romance/titanic/IMG_7882.AVIF"
+            alt="Petunjuk adegan 1"
+            data-frame="1"
+          />
+          <img
+            src="FOTO%20FILM/Romance/titanic/IMG_7883.JPG"
+            alt="Petunjuk adegan 2"
+            data-frame="2"
+          />
+          <img
+            src="FOTO%20FILM/Romance/titanic/IMG_7884.AVIF"
+            alt="Petunjuk adegan 3"
+            data-frame="3"
+          />
         </article>
       </template>
     </main>
-    <footer class="site-footer"><p>CineGuess — Proyek UAS Teknologi Informasi dan Dasar-dasar Pemrograman</p></footer>
+    <footer class="site-footer">
+      <p>
+        CineGuess — Proyek UAS Teknologi Informasi dan Dasar-dasar Pemrograman
+      </p>
+    </footer>
     <script src="game.js" defer></script>
-</body>
+  </body>
 </html>

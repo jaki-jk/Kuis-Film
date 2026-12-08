@@ -16,7 +16,65 @@ const buttons = Array.from(byId('frame-list').querySelectorAll('button[data-fram
 let selectedFilm, frames = [], attempts = 0, finished = false;
 byId('selected-genre').textContent = genreNames[genre];
 document.querySelector('.game-panel').dataset.selectedGenre = genre;
+
+// Menyamakan teks: huruf kecil, tanpa spasi dan tanda baca.
 const normalize = title => title.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+// Judul tanpa keterangan dalam kurung, mis. "Agak laen(1)" menjadi "Agak laen".
+const withoutBrackets = title => title.replace(/\(.*?\)/g, '').trim();
+// Jawaban dianggap benar jika cocok dengan judul lengkap atau judul tanpa kurung.
+function isCorrect(answer, title) {
+    const a = normalize(answer);
+    return a === normalize(title) || a === normalize(withoutBrackets(title));
+}
+
+// Menyimpan hasil tiap permainan di browser (localStorage) untuk halaman statistik.
+const HISTORY_KEY = 'cineguessHistory';
+function saveResult(won) {
+    try {
+        const history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+        history.push({
+            title: selectedFilm.dataset.title,
+            genre: selectedFilm.dataset.genre,
+            attempts: attempts,
+            won: won,
+            date: new Date().toISOString()
+        });
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(-200)));
+    } catch (error) {
+        console.warn('Statistik tidak dapat disimpan.', error);
+    }
+}
+
+// Efek suara benar/salah dibuat dengan Web Audio API, jadi tidak perlu file audio.
+let audioCtx;
+function playSound(type) {
+    try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const correct = type === 'correct';
+        // Benar: dua nada naik (ting-ting). Salah: dua nada turun yang kasar (buzz).
+        const notes = correct
+            ? [{ freq: 660, start: 0 }, { freq: 880, start: 0.12 }]
+            : [{ freq: 220, start: 0 }, { freq: 165, start: 0.15 }];
+        notes.forEach(note => {
+            const oscillator = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const t = audioCtx.currentTime + note.start;
+            oscillator.type = correct ? 'sine' : 'sawtooth';
+            oscillator.frequency.value = note.freq;
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(0.2, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+            oscillator.connect(gain);
+            gain.connect(audioCtx.destination);
+            oscillator.start(t);
+            oscillator.stop(t + 0.32);
+        });
+    } catch (error) {
+        console.warn('Suara tidak dapat diputar.', error);
+    }
+}
+
 function showFrame(index) {
     if (!frames[index]) return;
     frame.src = frames[index].getAttribute('src');
@@ -55,6 +113,7 @@ function startGame() {
 }
 function finish(won) {
     finished = true;
+    saveResult(won);
     input.disabled = true;
     byId('submit-guess').disabled = true;
     byId('skip-guess').disabled = true;
@@ -71,7 +130,8 @@ function guess(skipped) {
         return;
     }
     attempts++;
-    const won = !skipped && normalize(answer) === normalize(selectedFilm.dataset.title);
+    const won = !skipped && isCorrect(answer, selectedFilm.dataset.title);
+    if (!skipped) playSound(won ? 'correct' : 'wrong');
     const item = document.createElement('li');
     item.textContent = skipped ? 'Dilewati' : `${answer} — ${won ? 'Benar' : 'Salah'}`;
     byId('guess-history').append(item);

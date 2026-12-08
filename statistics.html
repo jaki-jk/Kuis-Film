@@ -1,33 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Statistik | CineGuess</title>
-    <!-- Hubungkan CSS di sini nanti. -->
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <header class="site-header">
       <a class="brand" href="index.html">CineGuess</a>
-      <nav aria-label="Navigasi utama"><ul>
-        <li><a href="index.html">Beranda</a></li>
-        <li><a href="genre.html">Pilih Genre</a></li>
-        <li><a href="game.html">Permainan</a></li>
-        <li><a href="statistics.html" aria-current="page">Statistik</a></li>
-        <li><a href="about.html">Tentang</a></li>
-      </ul></nav>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="genre.html">Pilih Genre</a></li>
+          <li><a href="game.html">Permainan</a></li>
+          <li><a href="statistics.html" aria-current="page">Statistik</a></li>
+          <li><a href="about.html">Tentang</a></li>
+        </ul>
+      </nav>
     </header>
     <main id="main-content">
       <h1>Statistik Permainan</h1>
-      <section aria-labelledby="summary-title"><h2 id="summary-title">Ringkasan</h2>
-        <dl class="stats-grid"><dt>Total permainan</dt><dd id="total-games">0</dd><dt>Menang</dt><dd id="total-wins">0</dd><dt>Kalah</dt><dd id="total-losses">0</dd><dt>Persentase menang</dt><dd id="win-rate">0%</dd><dt>Rentetan kemenangan</dt><dd id="current-streak">0</dd></dl>
+      <section aria-labelledby="summary-title">
+        <h2 id="summary-title">Ringkasan</h2>
+        <dl class="stats-grid">
+          <dt>Total permainan</dt>
+          <dd id="total-games">0</dd>
+          <dt>Menang</dt>
+          <dd id="total-wins">0</dd>
+          <dt>Kalah</dt>
+          <dd id="total-losses">0</dd>
+          <dt>Persentase menang</dt>
+          <dd id="win-rate">0%</dd>
+          <dt>Rentetan kemenangan</dt>
+          <dd id="current-streak">0</dd>
+        </dl>
       </section>
-      <section><h2>Distribusi tebakan benar</h2><ul id="guess-distribution"><li>1 tebakan: <span id="guess-count-1">0</span></li><li>2 tebakan: <span id="guess-count-2">0</span></li><li>3 tebakan: <span id="guess-count-3">0</span></li></ul></section>
-      <section><h2>Riwayat permainan</h2><table><caption>Hasil permainan terakhir</caption><thead><tr><th scope="col">Film</th><th scope="col">Genre</th><th scope="col">Percobaan</th><th scope="col">Hasil</th></tr></thead><tbody id="history-body"><tr><td colspan="4">Belum ada riwayat permainan.</td></tr></tbody></table></section>
+      <section>
+        <h2>Distribusi tebakan benar</h2>
+        <ul id="guess-distribution">
+          <li>1 tebakan: <span id="guess-count-1">0</span></li>
+          <li>2 tebakan: <span id="guess-count-2">0</span></li>
+          <li>3 tebakan: <span id="guess-count-3">0</span></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Riwayat permainan</h2>
+        <table>
+          <caption>
+            Hasil permainan terakhir
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Film</th>
+              <th scope="col">Genre</th>
+              <th scope="col">Percobaan</th>
+              <th scope="col">Hasil</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr>
+              <td colspan="4">Belum ada riwayat permainan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
       <button type="button" id="reset-stats" disabled>Hapus statistik</button>
       <a href="genre.html">Mulai bermain</a>
     </main>
-    <footer class="site-footer"><p>CineGuess — Proyek UAS Teknologi Informasi dan Dasar-dasar Pemrograman</p></footer>
-    <!-- Hubungkan JavaScript di sini nanti. -->
-</body>
+    <footer class="site-footer">
+      <p>
+        CineGuess — Proyek UAS Teknologi Informasi dan Dasar-dasar Pemrograman
+      </p>
+    </footer>
+    <script src="statistics.js" defer></script>
+  </body>
 </html>
