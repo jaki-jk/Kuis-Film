@@ -1,26 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap');
+
 /* =========================================================
-   CineGuess — style.css
+   CineGuess — style.css (Gabungan Desain Game Show & Komponen Tim)
    Dipakai oleh: index, genre, game, statistics, about
    Tema: ruang bioskop (indigo tua) + lampu proyektor (amber)
    ========================================================= */
 
+/* Warna mode terang (bawaan): cerah ala game show */
 :root {
-  --ink: #1d1b34;          /* indigo tua: teks & header */
-  --ink-soft: #4a4868;     /* teks sekunder */
-  --paper: #eef0f7;        /* latar halaman */
+  color-scheme: light;
+  --text: #1b0f3d;         /* teks utama */
+  --ink: #1b0f3d;          /* alias kompatibilitas */
+  --ink-soft: #5b4a8f;     /* teks sekunder */
+  --paper: #efe9ff;        /* latar halaman (ungu muda) */
   --surface: #ffffff;      /* kartu & panel */
-  --line: #d3d6e6;         /* garis tipis */
-  --amber: #f2b134;        /* aksen utama (lampu proyektor) */
-  --amber-dark: #b9790a;   /* amber untuk teks di latar terang */
-  --good: #1f7a62;
-  --bad: #b8324a;
+  --stripe: #f5f0ff;       /* baris selang-seling tabel */
+  --zebra: #f5f0ff;        /* alias kompatibilitas */
+  --line: #d4c8ff;         /* garis tipis */
+  --deep: #2a1273;         /* header, footer, panel gelap */
+  --bar: #2a1273;          /* alias kompatibilitas */
+  --amber: #ffd60a;        /* kuning terang */
+  --amber-dark: #9a5b00;   /* kuning tua untuk teks di latar terang */
+  --on-amber: #1b0f3d;     /* teks di atas warna kuning */
+  --rose: #ff3d8b;         /* pink */
+  --violet: #7a3cff;       /* ungu */
+  --cyan: #19d3f3;         /* biru muda */
+  --outline: #1b0f3d;      /* garis tebal & bayangan tombol */
+  --btn-bg: #7a3cff;       /* tombol utama */
+  --btn-fg: #ffffff;
+  --input-bg: #ffffff;
+  --good: #0f9d6b;
+  --bad: #e0214f;
 
-  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: "Lilita One", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
 
-  --radius: 10px;
+  --radius: 14px;
   --space: 1rem;
-  --shadow: 0 1px 2px rgba(29, 27, 52, 0.08), 0 6px 18px rgba(29, 27, 52, 0.06);
+  --shadow: 5px 5px 0 var(--outline);
+}
+
+/* Warna mode gelap: dipakai kalau dipilih lewat tombol,
+   atau otomatis kalau perangkat memakai mode gelap */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text: #f4efff;
+  --ink: #f4efff;
+  --ink-soft: #c4b5ff;
+  --paper: #1b1048;
+  --surface: #2a1a73;
+  --stripe: #231463;
+  --zebra: #231463;
+  --line: #4a37a8;
+  --deep: #120a33;
+  --bar: #120a33;
+  --amber-dark: #ffd60a;
+  --btn-bg: #ffd60a;
+  --btn-fg: #1b0f3d;
+  --input-bg: #1e1254;
+  --good: #4be3b0;
+  --bad: #ff7a9c;
+  --outline: #07031a;
+  --shadow: 5px 5px 0 #07031a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --text: #f4efff;
+    --ink: #f4efff;
+    --ink-soft: #c4b5ff;
+    --paper: #1b1048;
+    --surface: #2a1a73;
+    --stripe: #231463;
+    --zebra: #231463;
+    --line: #4a37a8;
+    --deep: #120a33;
+    --bar: #120a33;
+    --amber-dark: #ffd60a;
+    --btn-bg: #ffd60a;
+    --btn-fg: #1b0f3d;
+    --input-bg: #1e1254;
+    --good: #4be3b0;
+    --bad: #ff7a9c;
+    --outline: #07031a;
+    --shadow: 5px 5px 0 #07031a;
+  }
 }
 
 /* ---------- Dasar ---------- */
@@ -30,20 +95,32 @@
 
 html { scroll-behavior: smooth; }
 
+@keyframes pop {
+  0%   { transform: scale(0.7); opacity: 0; }
+  60%  { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--ink);
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--text);
   background: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--violet) 25%, transparent) 2px, transparent 2.5px);
+  background-size: 26px 26px;
+  background-attachment: fixed;
 }
 
 h1, h2, h3 {
   font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
   line-height: 1.2;
   margin: 0 0 0.6em;
 }
@@ -51,9 +128,11 @@ h1 { font-size: clamp(1.9rem, 4vw + 1rem, 3rem); }
 h2 { font-size: 1.5rem; }
 h3 { font-size: 1.2rem; }
 
+strong, summary, th { font-weight: 800; }
+
 p { margin: 0 0 1em; max-width: 65ch; }
 
-a { color: var(--ink); text-underline-offset: 3px; }
+a { color: var(--text); text-underline-offset: 3px; }
 a:hover { color: var(--amber-dark); }
 
 :focus-visible {
@@ -74,7 +153,10 @@ main > section { margin-bottom: 2.5rem; }
 
 /* ---------- Header & navigasi ---------- */
 .site-header {
-  background: var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--violet) 75%, var(--deep)), var(--deep));
   color: #fff;
   display: flex;
   flex-wrap: wrap;
@@ -82,18 +164,35 @@ main > section { margin-bottom: 2.5rem; }
   justify-content: space-between;
   gap: 0.75rem 2rem;
   padding: 0.9rem 1.25rem;
-  border-bottom: 4px solid var(--amber);
+  border-bottom: 5px solid var(--amber);
+  box-shadow: 0 4px 20px rgba(22, 18, 46, 0.25);
 }
 
 .brand {
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: 1.9rem;
+  font-weight: 400;
   color: #fff;
   text-decoration: none;
   letter-spacing: 0.02em;
+  text-shadow: 2px 2px 0 var(--rose);
 }
 .brand:hover { color: var(--amber); }
+.brand::before {
+  content: "\25B6";
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  font-size: 0.75em;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--on-amber);
+  border: 2px solid var(--outline);
+  vertical-align: 0.05em;
+  text-shadow: none;
+}
 
 .site-header nav ul {
   list-style: none;
@@ -102,6 +201,7 @@ main > section { margin-bottom: 2.5rem; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
+  align-items: center;
 }
 
 .site-header nav a {
@@ -110,64 +210,128 @@ main > section { margin-bottom: 2.5rem; }
   color: #dcdcf0;
   text-decoration: none;
   border-radius: 999px;
+  font-weight: 800;
 }
 .site-header nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
 .site-header nav a[aria-current="page"] {
   background: var(--amber);
-  color: var(--ink);
-  font-weight: 600;
+  color: var(--on-amber);
+  font-weight: 800;
+  border: 2px solid var(--outline);
+  box-shadow: 0 3px 0 var(--outline);
+}
+
+/* ---------- Tombol ganti tema (dibuat oleh theme.js) ---------- */
+.site-header .theme-toggle,
+.site-header nav .theme-toggle {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 800;
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.9rem;
+  box-shadow: none;
+}
+.site-header .theme-toggle:hover:not(:disabled),
+.site-header .theme-toggle:active:not(:disabled),
+.site-header nav .theme-toggle:hover:not(:disabled),
+.site-header nav .theme-toggle:active:not(:disabled) {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--on-amber);
+  transform: none;
+  box-shadow: none;
 }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--ink);
+  background: var(--deep);
   color: #b9b8d6;
   text-align: center;
   padding: 1.25rem;
   font-size: 0.9rem;
+  border-top: 5px solid var(--amber);
+  font-weight: 700;
 }
 .site-footer p { margin: 0 auto; }
 
 /* ---------- Tombol ---------- */
 button,
 .primary-button {
-  font: inherit;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  border-radius: var(--radius);
+  border-radius: 14px;
   padding: 0.6rem 1.2rem;
-  border: 2px solid var(--ink);
+  border: 3px solid var(--outline);
+  box-shadow: 0 5px 0 var(--outline);
   background: var(--surface);
-  color: var(--ink);
-  transition: background-color 0.15s, color 0.15s, transform 0.1s;
+  color: var(--text);
+  transition: background-color 0.15s, color 0.15s, transform 0.1s, box-shadow 0.1s;
 }
-button:hover:not(:disabled) { background: var(--ink); color: #fff; }
-button:active:not(:disabled) { transform: translateY(1px); }
-button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:hover:not(:disabled) {
+  background: var(--amber);
+  color: var(--on-amber);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--outline);
+}
+button:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--outline);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: 0 2px 0 var(--outline);
+}
 
 .primary-button {
   display: inline-block;
   background: var(--amber);
-  border-color: var(--amber);
-  color: var(--ink);
+  border-color: var(--outline);
+  color: var(--on-amber);
   text-decoration: none;
-  font-size: 1.05rem;
-  padding: 0.75rem 1.6rem;
+  font-size: 1.25rem;
+  padding: 0.8rem 1.8rem;
+  box-shadow: 0 6px 0 var(--outline);
 }
-.primary-button:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.primary-button:hover {
+  background: var(--amber);
+  border-color: var(--outline);
+  color: var(--on-amber);
+  transform: translateY(-3px) rotate(-1.5deg);
+  box-shadow: 0 9px 0 var(--outline);
+}
 
 /* ---------- Beranda ---------- */
 .hero {
-  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 135%, rgba(255, 255, 255, 0.11) 0 7deg, transparent 7deg 14deg),
+    radial-gradient(ellipse 55% 80% at 100% 0%, rgba(255, 214, 10, 0.55), transparent 62%),
+    radial-gradient(ellipse 55% 75% at 0% 100%, rgba(255, 61, 139, 0.65), transparent 62%),
+    linear-gradient(135deg, #5a22e8, #2a1273);
   color: #fff;
+  border: 3px solid var(--outline);
   border-radius: calc(var(--radius) * 1.5);
   padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem);
   margin-bottom: 2.5rem;
-  background-image:
-    radial-gradient(ellipse 60% 90% at 100% 0%, rgba(242, 177, 52, 0.28), transparent 70%);
+  box-shadow: 8px 8px 0 var(--outline);
 }
-.hero h1 { max-width: 18ch; }
-.hero p { font-size: 1.15rem; color: #d6d5ee; }
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw + 1rem, 3.6rem);
+  max-width: 16ch;
+  color: #fff;
+  text-shadow: 4px 4px 0 var(--rose);
+  animation: pop 0.6s ease-out;
+}
+.hero p { font-size: 1.15rem; color: #fff; font-weight: 700; }
 .hero a:not(.primary-button) { color: #fff; margin-left: 1rem; }
 .hero a:not(.primary-button):hover { color: var(--amber); }
 
@@ -175,14 +339,33 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 1.25rem;
+  counter-reset: feat;
 }
 .features > h2 { grid-column: 1 / -1; margin-bottom: 0; }
 .features article {
+  counter-increment: feat;
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--amber);
-  border-radius: var(--radius);
+  border: 3px solid var(--outline);
+  border-left: 6px solid var(--amber);
+  border-radius: 16px;
   padding: 1.25rem 1.4rem;
+  box-shadow: 6px 6px 0 var(--outline);
+}
+.features article:nth-of-type(odd) { transform: rotate(-0.6deg); }
+.features article:nth-of-type(even) { transform: rotate(0.6deg); }
+.features article::after {
+  content: "0" counter(feat);
+  position: absolute;
+  right: 1rem;
+  top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--rose);
+  opacity: 0.4;
 }
 .features article p { margin-bottom: 0.75rem; }
 
@@ -196,51 +379,76 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .genre-card {
   --accent: var(--amber);
+  --on-accent: #fff;
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 8px solid var(--accent);
-  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 3px solid var(--outline);
+  border-top: 8px solid var(--outline);
+  border-radius: 18px;
   padding: 1.25rem 1.4rem 1.4rem;
-  box-shadow: var(--shadow);
+  box-shadow: 6px 6px 0 var(--outline);
   transition: transform 0.15s, box-shadow 0.15s;
 }
-.genre-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(29, 27, 52, 0.14); }
+.genre-card:hover {
+  transform: translate(-2px, -4px) rotate(-1deg);
+  box-shadow: 10px 10px 0 var(--outline);
+}
 .genre-card:focus-within { outline: 3px solid var(--amber); outline-offset: 3px; }
-.genre-card h2 { margin-bottom: 0.25em; }
-.genre-card p { color: var(--ink-soft); margin-bottom: 0.9rem; }
-.genre-card a { font-weight: 600; }
+.genre-card h2 { margin-bottom: 0.25em; color: inherit; }
+.genre-card p { color: inherit; font-weight: 700; opacity: 0.92; margin-bottom: 0.9rem; }
+.genre-card a {
+  color: inherit;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.1rem;
+}
 /* seluruh kartu bisa diklik */
 .genre-card a::after { content: ""; position: absolute; inset: 0; }
 .genre-card a:focus-visible { outline: none; }
 
 /* warna per genre (urutan sesuai genre.html) */
-.genre-card:nth-child(1) { --accent: #6b3fa0; } /* Horror & Thriller */
-.genre-card:nth-child(2) { --accent: #f2b134; } /* Comedy */
-.genre-card:nth-child(3) { --accent: #d9506f; } /* Romance */
-.genre-card:nth-child(4) { --accent: #2e8a8a; } /* Fantasi */
-.genre-card:nth-child(5) { --accent: #3f6fd0; } /* Promed */
-.genre-card:nth-child(6) { --accent: var(--ink); } /* Semua Genre */
+.genre-card:nth-child(1) { --accent: #7a3cff; }
+.genre-card:nth-child(2) { --accent: #ffd60a; --on-accent: #1b0f3d; }
+.genre-card:nth-child(3) { --accent: #ff3d8b; }
+.genre-card:nth-child(4) { --accent: #19d3f3; --on-accent: #1b0f3d; }
+.genre-card:nth-child(5) { --accent: #3d7bff; }
+.genre-card:nth-child(6) { --accent: #ff8a1f; --on-accent: #1b0f3d; }
 
 /* ---------- Permainan ---------- */
 .game-panel {
+  position: relative;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 3px solid var(--outline);
   border-radius: calc(var(--radius) * 1.5);
   padding: clamp(1.25rem, 4vw, 2.25rem);
-  box-shadow: var(--shadow);
+  box-shadow: 8px 8px 0 var(--outline);
   max-width: 46rem;
   margin: 0 auto;
+}
+.game-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--amber), var(--rose), var(--violet));
+  border-radius: calc(var(--radius) * 1.5) calc(var(--radius) * 1.5) 0 0;
 }
 .game-panel > h1 { margin-bottom: 0.2em; }
 
 #attempt-counter {
   display: inline-block;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 600;
+  background: var(--amber);
+  color: var(--on-amber);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.1rem;
   padding: 0.3rem 0.9rem;
   border-radius: 999px;
+  border: 3px solid var(--outline);
+  box-shadow: 0 3px 0 var(--outline);
   margin-bottom: 1.25rem;
 }
 
@@ -251,7 +459,9 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   margin: 0 0 1rem;
   padding: 26px 14px;
   background: #0e0d1a;
+  border: 3px solid var(--outline);
   border-radius: var(--radius);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
   text-align: center;
 }
 .frame-viewer::before,
@@ -308,8 +518,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 #frame-list button[aria-current="step"] {
   background: var(--amber);
-  border-color: var(--amber);
-  color: var(--ink);
+  border-color: var(--outline);
+  color: var(--on-amber);
 }
 
 /* form tebakan */
@@ -321,28 +531,41 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 #guess-form label {
   grid-column: 1 / -1;
-  font-weight: 600;
+  font-weight: 700;
 }
 #guess-input {
   font: inherit;
+  font-weight: 700;
   padding: 0.65rem 0.9rem;
-  border: 2px solid var(--line);
-  border-radius: var(--radius);
-  background: #fff;
-  color: var(--ink);
+  border: 3px solid var(--outline);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--outline);
+  background: var(--surface);
+  color: var(--text);
   min-width: 0;
 }
-#guess-input:focus { border-color: var(--ink); outline: 3px solid var(--amber); outline-offset: 1px; }
+#guess-input:focus { border-color: var(--text); outline: 3px solid var(--amber); outline-offset: 1px; }
 #guess-input:disabled { background: var(--paper); }
-#submit-guess:not(:disabled) { background: var(--ink); color: #fff; }
-#submit-guess:hover:not(:disabled) { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+#submit-guess:not(:disabled) {
+  background: var(--btn-bg);
+  border-color: var(--outline);
+  color: var(--btn-fg);
+}
+#submit-guess:hover:not(:disabled) {
+  background: var(--rose);
+  border-color: var(--outline);
+  color: #fff;
+}
 
 #feedback {
   margin: 1rem 0 0;
   padding: 0.6rem 0.9rem;
-  background: var(--paper);
-  border-left: 4px solid var(--amber);
-  border-radius: 4px;
+  background: var(--surface);
+  border: 3px solid var(--outline);
+  border-left: 6px solid var(--amber);
+  border-radius: 14px;
+  font-weight: 800;
+  animation: pop 0.45s ease-out;
 }
 
 .game-panel > h2 { font-size: 1.15rem; margin-top: 1.75rem; }
@@ -359,19 +582,22 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 #game-result {
   margin-top: 1.75rem;
   padding: 1.25rem 1.4rem;
-  background: var(--ink);
+  background: linear-gradient(135deg, #5a22e8, #ff3d8b);
   color: #fff;
-  border-radius: var(--radius);
+  border: 3px solid var(--outline);
+  border-radius: 18px;
   border-top: 6px solid var(--amber);
+  box-shadow: 6px 6px 0 var(--outline);
+  animation: pop 0.5s ease-out;
 }
-#game-result h2 { color: var(--amber); margin-bottom: 0.4em; }
+#game-result h2 { color: var(--amber); font-size: 2rem; text-shadow: 3px 3px 0 var(--outline); margin-bottom: 0.4em; }
 #game-result p { margin-bottom: 0.5em; }
-#correct-answer { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; }
+#correct-answer { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; }
 #game-result a { color: #fff; margin-right: 1rem; }
 #game-result a:hover { color: var(--amber); }
 #game-result button { margin: 0.75rem 1rem 0.5rem 0; }
-#play-again { background: var(--amber); border-color: var(--amber); color: var(--ink); }
-#play-again:hover { background: #fff !important; border-color: #fff; color: var(--ink) !important; }
+#play-again { background: var(--amber); border-color: var(--outline); color: var(--on-amber); }
+#play-again:hover { background: #fff !important; border-color: var(--outline); color: var(--on-amber) !important; }
 
 /* ---------- Statistik ---------- */
 .stats-grid {
@@ -384,24 +610,31 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .stats-grid dt {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 3px solid var(--outline);
   border-bottom: 0;
+  border-top: 8px solid var(--amber);
   border-radius: var(--radius) var(--radius) 0 0;
   padding: 0.9rem 1rem 0;
   font-size: 0.9rem;
+  font-weight: 800;
   color: var(--ink-soft);
 }
+.stats-grid dt:nth-of-type(1) { border-top-color: var(--violet); }
+.stats-grid dt:nth-of-type(2) { border-top-color: var(--good); }
+.stats-grid dt:nth-of-type(3) { border-top-color: var(--bad); }
+.stats-grid dt:nth-of-type(5) { border-top-color: var(--rose); }
 .stats-grid dd {
   margin: 0 0 1rem;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 3px solid var(--outline);
   border-top: 0;
   border-radius: 0 0 var(--radius) var(--radius);
   padding: 0.25rem 1rem 0.9rem;
   font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 700;
+  font-size: 2.6rem;
+  font-weight: 400;
   line-height: 1.1;
+  box-shadow: 5px 5px 0 var(--outline);
 }
 .stats-grid dd#total-wins { color: var(--good); }
 .stats-grid dd#total-losses { color: var(--bad); }
@@ -418,24 +651,26 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   justify-content: space-between;
   padding: 0.55rem 1rem;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 2px solid var(--outline);
   border-bottom-width: 0;
+  font-weight: 800;
 }
 #guess-distribution li:first-child { border-radius: var(--radius) var(--radius) 0 0; }
 #guess-distribution li:last-child {
-  border-bottom-width: 1px;
+  border-bottom-width: 2px;
   border-radius: 0 0 var(--radius) var(--radius);
 }
-#guess-distribution span { font-weight: 700; }
+#guess-distribution span { font-weight: 800; }
 
 /* tabel riwayat */
 table {
   width: 100%;
   border-collapse: collapse;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 3px solid var(--outline);
   border-radius: var(--radius);
   overflow: hidden;
+  box-shadow: 5px 5px 0 var(--outline);
 }
 caption {
   text-align: left;
@@ -444,22 +679,82 @@ caption {
   padding-bottom: 0.5rem;
 }
 th, td { padding: 0.7rem 1rem; text-align: left; }
-thead th { background: var(--ink); color: #fff; font-weight: 600; }
-tbody tr:nth-child(even) { background: #f6f7fb; }
+thead th { background: var(--deep); color: #fff; font-weight: 800; }
+tbody tr:nth-child(even) { background: var(--stripe); }
 tbody td[colspan] { text-align: center; color: var(--ink-soft); padding: 1.5rem 1rem; }
 
 #reset-stats { margin: 0.5rem 1rem 0 0; border-color: var(--bad); color: var(--bad); }
 #reset-stats:hover:not(:disabled) { background: var(--bad); color: #fff; }
 
-/* ---------- Tentang ---------- */
+/* ---------- Tentang & Tim Pengembang ---------- */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.member-card {
+  background: var(--surface);
+  border: 3px solid var(--outline);
+  border-top: 8px solid var(--amber);
+  border-radius: 16px;
+  padding: 1.15rem;
+  box-shadow: 6px 6px 0 var(--outline);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Ukuran foto tetap & seragam: 140px x 140px */
+.member-photo {
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--radius);
+  border: 3px solid var(--outline);
+  background: var(--paper);
+  margin-bottom: 0.85rem;
+}
+
+.member-card h3 {
+  margin-bottom: 0.25rem;
+}
+
+.member-role {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--amber-dark);
+  margin-bottom: 0.4rem;
+}
+
+.member-social {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.member-social a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.member-social a:hover {
+  text-decoration: underline;
+}
+
 details {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 3px solid var(--outline);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--outline);
   padding: 0.75rem 1.1rem;
   margin-bottom: 0.6rem;
 }
-summary { cursor: pointer; font-weight: 600; }
+summary { cursor: pointer; font-weight: 800; }
 details[open] summary { margin-bottom: 0.5rem; }
 details p { margin-bottom: 0; color: var(--ink-soft); }
 
@@ -468,6 +763,10 @@ details p { margin-bottom: 0; color: var(--ink-soft); }
 
 /* ---------- Layar kecil ---------- */
 @media (max-width: 720px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
   .stats-grid {
     grid-auto-flow: row;
     grid-template-rows: none;
@@ -482,7 +781,7 @@ details p { margin-bottom: 0; color: var(--ink-soft); }
     border-radius: 0;
     padding: 0.8rem 1rem;
   }
-  .stats-grid dd { font-size: 1.5rem; text-align: right; }
+  .stats-grid dd { font-size: 1.5rem; text-align: right; box-shadow: none; }
   .stats-grid dt:first-of-type { border-radius: var(--radius) 0 0 0; }
 
   #guess-form { grid-template-columns: 1fr 1fr; }
@@ -497,5 +796,13 @@ details p { margin-bottom: 0; color: var(--ink-soft); }
 /* ---------- Hormati preferensi kurangi gerak ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+```[cite: 8, 9]
+
+### Hal penting yang sudah disatukan
+* **Komponen tim & foto tetap aman:** `.team-grid` (2 kolom di layar lebar, 1 kolom di HP), `.member-card`, `.member-photo` (`140px x 140px`, `object-fit: cover`, `object-position: center top`), `.member-role`, dan `.member-social` dipertahankan[cite: 9].
+* **Mode gelap/terang & variabel konsisten:** variabel warna terang dan gelap dari tema baru dipertahankan sekaligus ditambahkan alias variabel lama (`--ink`, `--bar`, `--zebra`, `--input-bg`) agar tidak ada aturan CSS atau skrip yang kehilangan warna[cite: 8, 9].
+* **Gaya *game show* tetap hidup:** font `Lilita One` & `Nunito`, latar titik-titik, tombol *pressable* dengan bayangan tegas, animasi `pop`, dan kartu genre berwarna dipertahankan[cite: 8].
+
+Kalau nanti halaman **Tentang** dibuka di browser dan fotonya masih belum tampil, langkah pertama yang paling cepat dicek adalah jalur `src` gambar di `about.html` apakah sudah menunjuk tepat ke folder `FOTO TIM/...` dengan nama file yang sama persis.
