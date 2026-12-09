@@ -15,12 +15,37 @@
   --good: #1f7a62;
   --bad: #b8324a;
 
+  --bar: #1d1b34;          /* latar bar gelap: header, footer, hero, kepala tabel */
+  --on-amber: #1d1b34;     /* warna teks di atas latar amber */
+  --input-bg: #ffffff;     /* latar kolom isian */
+  --zebra: #f6f7fb;        /* baris genap pada tabel */
+  color-scheme: light;
+
   --font-body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
 
   --radius: 10px;
   --space: 1rem;
   --shadow: 0 1px 2px rgba(29, 27, 52, 0.08), 0 6px 18px rgba(29, 27, 52, 0.06);
+}
+
+/* ---------- Mode gelap ----------
+   Diaktifkan oleh theme.js lewat atribut data-theme pada <html>.
+   Hanya nilai variabel yang diganti, jadi seluruh halaman ikut berubah. */
+:root[data-theme="dark"] {
+  --ink: #ecebfa;
+  --ink-soft: #b4b2d6;
+  --paper: #12111f;
+  --surface: #1e1c36;
+  --line: #3a3862;
+  --amber-dark: #f2b134;
+  --good: #4fd1a5;
+  --bad: #ff7a93;
+  --bar: #2a2754;
+  --input-bg: #15142a;
+  --zebra: #25223f;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
 }
 
 /* ---------- Dasar ---------- */
@@ -74,7 +99,7 @@ main > section { margin-bottom: 2.5rem; }
 
 /* ---------- Header & navigasi ---------- */
 .site-header {
-  background: var(--ink);
+  background: var(--bar);
   color: #fff;
   display: flex;
   flex-wrap: wrap;
@@ -114,13 +139,13 @@ main > section { margin-bottom: 2.5rem; }
 .site-header nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
 .site-header nav a[aria-current="page"] {
   background: var(--amber);
-  color: var(--ink);
+  color: var(--on-amber);
   font-weight: 600;
 }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--ink);
+  background: var(--bar);
   color: #b9b8d6;
   text-align: center;
   padding: 1.25rem;
@@ -141,7 +166,7 @@ button,
   color: var(--ink);
   transition: background-color 0.15s, color 0.15s, transform 0.1s;
 }
-button:hover:not(:disabled) { background: var(--ink); color: #fff; }
+button:hover:not(:disabled) { background: var(--bar); color: #fff; }
 button:active:not(:disabled) { transform: translateY(1px); }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 
@@ -149,16 +174,16 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   display: inline-block;
   background: var(--amber);
   border-color: var(--amber);
-  color: var(--ink);
+  color: var(--on-amber);
   text-decoration: none;
   font-size: 1.05rem;
   padding: 0.75rem 1.6rem;
 }
-.primary-button:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.primary-button:hover { background: var(--bar); border-color: var(--bar); color: #fff; }
 
 /* ---------- Beranda ---------- */
 .hero {
-  background: var(--ink);
+  background: var(--bar);
   color: #fff;
   border-radius: calc(var(--radius) * 1.5);
   padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem);
@@ -236,7 +261,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 #attempt-counter {
   display: inline-block;
-  background: var(--ink);
+  background: var(--bar);
   color: #fff;
   font-weight: 600;
   padding: 0.3rem 0.9rem;
@@ -246,7 +271,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* bingkai gambar ala pita film: lubang sprocket atas & bawah */
 .frame-viewer {
-  --hole: #eef0f7;
+  --hole: var(--paper);
   position: relative;
   margin: 0 0 1rem;
   padding: 26px 14px;
@@ -309,7 +334,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 #frame-list button[aria-current="step"] {
   background: var(--amber);
   border-color: var(--amber);
-  color: var(--ink);
+  color: var(--on-amber);
 }
 
 /* form tebakan */
@@ -328,14 +353,14 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   padding: 0.65rem 0.9rem;
   border: 2px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--input-bg);
   color: var(--ink);
   min-width: 0;
 }
 #guess-input:focus { border-color: var(--ink); outline: 3px solid var(--amber); outline-offset: 1px; }
 #guess-input:disabled { background: var(--paper); }
-#submit-guess:not(:disabled) { background: var(--ink); color: #fff; }
-#submit-guess:hover:not(:disabled) { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+#submit-guess:not(:disabled) { background: var(--bar); color: #fff; }
+#submit-guess:hover:not(:disabled) { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
 
 #feedback {
   margin: 1rem 0 0;
@@ -359,7 +384,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 #game-result {
   margin-top: 1.75rem;
   padding: 1.25rem 1.4rem;
-  background: var(--ink);
+  background: var(--bar);
   color: #fff;
   border-radius: var(--radius);
   border-top: 6px solid var(--amber);
@@ -370,8 +395,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 #game-result a { color: #fff; margin-right: 1rem; }
 #game-result a:hover { color: var(--amber); }
 #game-result button { margin: 0.75rem 1rem 0.5rem 0; }
-#play-again { background: var(--amber); border-color: var(--amber); color: var(--ink); }
-#play-again:hover { background: #fff !important; border-color: #fff; color: var(--ink) !important; }
+#play-again { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+#play-again:hover { background: #fff !important; border-color: #fff; color: var(--on-amber) !important; }
 
 /* ---------- Statistik ---------- */
 .stats-grid {
@@ -444,8 +469,8 @@ caption {
   padding-bottom: 0.5rem;
 }
 th, td { padding: 0.7rem 1rem; text-align: left; }
-thead th { background: var(--ink); color: #fff; font-weight: 600; }
-tbody tr:nth-child(even) { background: #f6f7fb; }
+thead th { background: var(--bar); color: #fff; font-weight: 600; }
+tbody tr:nth-child(even) { background: var(--zebra); }
 tbody td[colspan] { text-align: center; color: var(--ink-soft); padding: 1.5rem 1rem; }
 
 #reset-stats { margin: 0.5rem 1rem 0 0; border-color: var(--bad); color: var(--bad); }
@@ -524,6 +549,19 @@ details p { margin-bottom: 0; color: var(--ink-soft); }
 
 #cara-bermain ol { padding-left: 1.3rem; max-width: 65ch; }
 #cara-bermain li { margin-bottom: 0.5rem; }
+
+/* ---------- Tombol mode gelap/terang ---------- */
+.site-header nav .theme-toggle {
+  display: block;
+  font: inherit;
+  font-weight: 500;
+  padding: 0.4rem 0.85rem;
+  color: #dcdcf0;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+}
+.site-header nav .theme-toggle:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
 
 /* ---------- Layar kecil ---------- */
 @media (max-width: 720px) {
