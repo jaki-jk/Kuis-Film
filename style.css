@@ -1,4 +1,4 @@
-/* ---------- Tentang ---------- *//* =========================================================
+
    CineGuess — style.css
    Dipakai oleh: index, genre, game, statistics, about
    Tema: ruang bioskop (indigo tua) + lampu proyektor (amber)
@@ -562,5 +562,5 @@ details p { margin-bottom: 0; color: var(--ink-soft); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
-```[cite: 8, 9]
+
 
