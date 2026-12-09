@@ -15,7 +15,7 @@ Kuis tebak judul film berdasarkan potongan gambar tiap adegan.
 
 ## Gambaran project
 
-CineGuess adalah web app permainan tebak film. Pemain memilih genre (Horror & Thriller, Comedy, Romance, Fantasi, Promed (karya anak produksi media), atau Semua Genre), lalu melihat gambar adegan dari sebuah film dan menebak judulnya. Tersedia 3 gambar petunjuk dan 3 kesempatan menebak untuk setiap film. Hasil permainan disimpan dan ditampilkan di halaman statistik. Konsep permainan terinspirasi dari Framed.
+CineGuess adalah web app permainan tebak film. Pemain memilih gendre (Horror & Thriller, Comedy, Romance, Fantasi, Promed (karya anak produksi media), atau Semua Gendre), lalu melihat gambar adegan dari sebuah film dan menebak judulnya. Tersedia 3 gambar petunjuk dan 3 kesempatan menebak untuk setiap film. Hasil permainan disimpan dan ditampilkan di halaman statistik. Konsep permainan terinspirasi dari Framed.
 
 ## Alasan memilih tema
 
