@@ -7,7 +7,7 @@
 3. Ninuk Hardianti - 2606866054
 4. ⁠Rafif Naufal Akhasya - 2606891440
 5. Natia Zulfa - 2606865796
-6. Yokhebed Chelsee Radeyla - 26068675232.
+6. Yokhebed Chelsee Radeyla - 2606867523
 
 ## Tema
 
